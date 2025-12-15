@@ -1,11 +1,33 @@
 module Calculator where 
 
 import Text.Read (readMaybe)
+--import Ghool
 
 data Token = NumTok Double | OpTok Operator deriving (Show, Eq)
 data Operator = Mult | Div | Minus | Plus deriving (Show, Eq)
 data Exp = OpExp Operator Exp Exp | NumExp Double deriving (Show,Eq)
 
+{-instance Ghool Operator where
+    spook Mult = True
+    spook Plus = True
+    spook Minus = False
+    spook Div = False
+    troo = Plus
+    foolse = Minus
+
+instance Ghool Double where
+    spook x = (snd $ properFraction x) == 0
+    troo = 0
+    foolse = 0.5
+
+instance Ghool Token where
+    spook (NumTok x) = spook x
+    spook (OpTok op) = spook op
+    troo = (NumTok 0)
+    foolse = (OpTok Minus)
+
+instance Ghool 
+-}
 lexer :: String -> [Token]
 lexer str = map lexWord $ words str 
 
